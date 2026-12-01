@@ -1059,7 +1059,7 @@ const HomePage = ({ onSearch }) => {
           <HeroName />
           <p className="hero-role au d2">Idle category theorist (aspiring)</p>
           <p className="hero-lead au d3">
-            Math undergrad at <ExtLink href="https://maths.iiserb.ac.in/">IISER Bhopal</ExtLink>. An informal introduction to my formal (academic) self.
+            An informal introduction to my formal (academic) self.
           </p>
           <div className="hero-actions au d4">
             <Button to="/projects">See my work</Button>
@@ -1124,7 +1124,7 @@ const ResearchPage = () => (
       <Entry title="Homotopical Algebra" sub="MS thesis, advised by Dr. Vivek Sadhu">
         <p className="status"><span className="status-dot" aria-hidden="true" />In progress</p>
         <p>
-          Homotopical algebra grew out of the observation that much of what one does in topology can be carried out in any "well-behaved" category. Quillen's definition of a model category isolates the bare minimum conditions one needs to impose on a category so that one can talk about homotopy theory. The primary goal is to understand the definition and basic theory of a model category, together with enough worked out examples, including the classical model structure on the category of topological spaces. This will be followed by some applications in algebraic K-theory and higher homotopy theory (hopefully!).
+          Homotopical algebra grew out of the observation that much of what one does in topology can be carried out in any "well-behaved" category. Quillen's definition of a model category isolates the bare minimum conditions one needs to impose on a category so that one can talk about homotopy theory. The primary goal is to understand the definition and basic theory of a model category, together with enough worked out examples, including the classical model structure on the category of topological spaces.
         </p>
       </Entry>
     </Section>
@@ -1135,7 +1135,7 @@ const ResearchPage = () => (
             <strong>Cayley graphs</strong> exhibit the nature of the action of a group G on a set S closed under inverses. A graph is <strong>integral</strong> if each eigenvalue of its adjacency matrix is an integer. The <strong>genus</strong> is the minimum number of handles that must be added to a sphere to embed the graph on the resulting surface without edge crossings.
           </p>
           <p>
-            The goal of the project was to read relevant literature and try to come up with expressions for the genus of generalized Cayley graphs (Cayley graphs over fields). I used computational and algebraic tools to explore these two properties of Cayley graphs on finite abelian groups and of generalized Cayley graphs.
+            The goal of the project was to read relevant literature and try to come up with expressions for the genus of generalized Cayley graphs (Cayley graphs over fields). I tried using computational and algebraic tools to explore these two properties of Cayley graphs on finite abelian groups and of generalized Cayley graphs.
           </p>
         </Entry>
       ))}
