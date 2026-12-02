@@ -155,6 +155,12 @@ const cvData = {
         </>
       ) }
   ],
+  proofs: [
+    { title: "Seifert Van Kampen theorem", href: "https://academicweb.nd.edu/~andyp/notes/SeifertVanKampen.pdf" },
+    { title: "Grothendieck's tohoku paper proof about universality of coeffaceable functors" },
+    { title: "Baire Category Theorem" },
+    { title: "Erdos' proof of ramsey number lower bound using probabilistic method" }
+  ],
   contact: { email: "adeetya22@iiserb.ac.in", linkedin: "https://www.linkedin.com/in/adeetya-choubey-6b2a44254/" }
 };
 
@@ -510,6 +516,10 @@ const CSS = `
   .kbd-hint button { background:none; border:0; padding:0; color:inherit; cursor:pointer; text-decoration-color:transparent; transform-origin:0 70%; }
   @media (hover: none), (pointer: coarse) { .kbd-hint { display:none; } }
 
+  .home-toc { margin-top:28px; }
+  .home-toc .toc-item { color:var(--accent); text-decoration-color:var(--accent-line); }
+  .home-toc .toc-item:hover { text-decoration-color:var(--accent); }
+
   .portrait { justify-self:end; width:100%; max-width:300px; }
   .portrait-stage { position:relative; aspect-ratio:1; }
   .portrait-ring { position:absolute; inset:-10px; width:calc(100% + 20px); height:calc(100% + 20px); overflow:visible; }
@@ -525,6 +535,7 @@ const CSS = `
   .portrait figcaption { margin-top:26px; text-align:center; font-size:var(--fs-ui); color:var(--ink2); }
   .portrait figcaption::before { content:'Figure 1: '; font-weight:700; color:var(--ink); }
 
+  .split-sec { scroll-margin-top:calc(var(--nav-h) + 28px); }
   .split { display:grid; grid-template-columns:minmax(150px, 230px) minmax(0,1fr); gap:10px clamp(32px, 6vw, 88px); padding:36px 0; }
   .split-label { font-size:1.4375rem; font-weight:700; line-height:1.3; color:var(--ink); }
   .split-label { display:flex; gap:0.9em; }
@@ -1013,7 +1024,7 @@ const Footer = () => (
 // ─── Home ─────────────────────────────────────────────────────────────────────
 // Home page section: label on the left, content on the right, rule drawn above
 const Split = ({ id, label, children }) => (
-  <section className="wrap split-sec" aria-labelledby={`${id}-title`}>
+  <section id={id} className="wrap split-sec" aria-labelledby={`${id}-title`}>
     <Rule />
     <FadeIn className="split">
       <h2 id={`${id}-title`} className="split-label">{label}</h2>
@@ -1051,6 +1062,11 @@ const Portrait = () => {
 };
 
 const HomePage = ({ onSearch }) => {
+  const homeSections = [
+    { id: 'about', label: 'About' },
+    { id: 'edu', label: 'Education' },
+    { id: 'resp', label: 'Positions of responsibility' },
+  ];
 
   return (
     <div className="home">
@@ -1068,6 +1084,18 @@ const HomePage = ({ onSearch }) => {
           <p className="kbd-hint au d5">
             <button type="button" onClick={onSearch}>Press <kbd>/</kbd> to jump anywhere</button>
           </p>
+          <nav className="toc home-toc" aria-label="Contents">
+            {homeSections.map(s => (
+              <button
+                key={s.id}
+                type="button"
+                className="toc-item"
+                onClick={() => scrollToId(s.id)}
+              >
+                {s.label}
+              </button>
+            ))}
+          </nav>
         </div>
         <Portrait />
       </section>
@@ -1195,12 +1223,13 @@ const EventsPage = () => {
   );
 };
 
-// ─── Proofs (under construction) ──────────────────────────────────────────────
+// ─── Proofs ───────────────────────────────────────────────────────────────────
 const ProofsPage = () => (
   <PageLayout kicker="Proofs" title="Proofs" intro="Some of the abstract nonsense which really made sense.">
-    <div className="note">
-      <p className="status" style={{ marginTop: 0 }}><span className="status-dot" aria-hidden="true" />Under construction</p>
-      <p>Nothing here yet. In the meantime, have a look at <Link to="/projects" className="lnk">Projects</Link> or <Link to="/events" className="lnk">Events</Link>.</p>
+    <div className="entries">
+      {cvData.proofs.map((proof, i) => (
+        <Entry key={proof.title} delay={i * 60} title={proof.title} href={proof.href} />
+      ))}
     </div>
   </PageLayout>
 );
